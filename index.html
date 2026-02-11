@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Clean Slate | Home Organising & Cleaning Services</title>
+  <meta name="description" content="Clean Slate Home Organising and Cleaning Services in Nottingham. Clean spaces. Clear minds." />
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hero">
+    <img src="logo.png" class="logo" alt="Clean Slate logo">
+    <h1 id="businessName">Clean Slate</h1>
+    <p class="tagline" id="tagline"></p>
+    <p class="small" id="serviceArea"></p>
+
+    <div class="buttons">
+      <a class="btn primary" id="waBtn" href="#" target="_blank">WhatsApp</a>
+      <a class="btn" id="callBtn" href="#">Call</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card">
+      <h2>About</h2>
+      <p id="about"></p>
+    </section>
+
+    <section class="card">
+      <h2>Services</h2>
+      <ul id="services"></ul>
+    </section>
+
+    <section class="card">
+      <h2>Contact</h2>
+      <p><b>Phone:</b> <span id="phoneText"></span></p>
+      <p><b>WhatsApp:</b> <span id="waText"></span></p>
+      <p class="small">Edit this website at: <code>/admin</code></p>
+    </section>
+
+    <footer class="footer">© <span id="year"></span> Clean Slate</footer>
+  </main>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    fetch("content/site.json")
+      .then(r => r.json())
+      .then(d => {
+        document.getElementById("businessName").textContent = d.businessName || "";
+        document.getElementById("tagline").textContent = d.tagline || "";
+        document.getElementById("serviceArea").textContent = d.serviceArea ? `Serving: ${d.serviceArea}` : "";
+        document.getElementById("about").textContent = d.about || "";
+
+        const ul = document.getElementById("services");
+        ul.innerHTML = "";
+        (d.services || []).forEach(s => {
+          const li = document.createElement("li");
+          li.textContent = s;
+          ul.appendChild(li);
+        });
+
+        document.getElementById("phoneText").textContent = d.phone || "";
+        document.getElementById("waText").textContent = d.whatsapp ? `+${d.whatsapp}` : "";
+
+        document.getElementById("callBtn").href = d.phone ? `tel:${d.phone.replace(/\s+/g,'')}` : "#";
+        document.getElementById("waBtn").href = d.whatsapp ? `https://wa.me/${d.whatsapp}` : "#";
+      })
+      .catch(() => {});
+  </script>
+</body>
+</html>
